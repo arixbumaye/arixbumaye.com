@@ -12,7 +12,7 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: non
 body.offen canvas { cursor: auto; }
 
 /* Menü */
-.liste { position: fixed; left: 0; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 0 0 12px 22px; max-width: calc(100vw - 400px); font-weight: 500; mix-blend-mode: difference; color: #fff; }
+.liste { position: fixed; left: 0; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 0 0 12px 22px; max-width: calc(100vw - 310px); font-weight: 500; mix-blend-mode: difference; color: #fff; }
 body.da .liste { mix-blend-mode: normal; }
 .liste button { line-height: 1.3; }
 .liste button[aria-current], .liste button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
@@ -24,7 +24,7 @@ body.da .fuss { mix-blend-mode: normal; }
 .weg:hover { text-decoration-thickness: 3px; }
 
 /* Geöffneter Eintrag */
-main { position: fixed; inset: 0 0 64px; z-index: 2; color: #fff; padding: 7vh 5vw 14px; display: grid; align-content: safe end; opacity: 0; visibility: hidden; transition: opacity .28s, visibility 0s .28s; overflow: auto; pointer-events: none; }
+main { position: fixed; inset: 0 0 max(64px, var(--menue, 0px) + 12px); z-index: 2; color: #fff; padding: 7vh 5vw 14px; display: grid; align-content: safe end; opacity: 0; visibility: hidden; transition: opacity .28s, visibility 0s .28s; overflow: auto; pointer-events: none; }
 main.da { opacity: 1; visibility: visible; transition: opacity .45s; }
 main a, main button, main iframe, main .film { pointer-events: auto; }
 .inhalt { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); column-gap: 5vw; align-items: end; max-width: 1320px; }
@@ -34,12 +34,13 @@ h2 img { width: min(100%, 760px); height: auto; }
 h2 img.hoch { width: auto; height: min(46vh, 440px); }
 .rolle { font-size: 34px; line-height: 1.1; margin-bottom: 14px; }
 .rolle b { font-weight: 700; }
+.inhalt:not(:has(.rechts)) .rolle { grid-column: 1 / -1; }
 .platten { font-size: 23px; line-height: 1.32; columns: 2; column-gap: 28px; margin-bottom: 18px; }
 .platten:has(li:nth-child(-n+3):last-child) { columns: 1; }
 .platten li { break-inside: avoid; }
 .platten b { font-weight: 600; }
 .platten button:hover b, .platten button[aria-pressed=true] b { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 2px; }
-.hoeren { font-size: 24px; border: 1.5px solid; padding: 8px 18px 11px; justify-self: start; background: #000; }
+.hoeren { font-size: 24px; border: 1.5px solid; padding: 8px 18px 11px; justify-self: start; background: #000; text-decoration: none; }
 .hoeren:hover { background: #fff; color: #000; }
 .links { font-size: 22px; margin-top: 14px; }
 .links a { margin-right: 18px; }
@@ -73,11 +74,16 @@ iframe.spotify { width: 100%; max-width: 560px; height: 152px; }
   .liste { max-width: 100vw; padding: 0 14px 42px; font-size: 17px; gap: 0 14px; }
   .fuss { left: 14px; right: auto; bottom: 14px; font-size: 17px; gap: 0 14px; }
   .weg { right: 18px; top: 14px; }
-  main { inset: 0 0 96px; padding: 60px 18px 0; }
+  main { bottom: calc(var(--menue, 88px) + 8px); padding: 60px 18px 0; }
   .inhalt { grid-template-columns: minmax(0, 1fr); }
   h2 { margin-bottom: 18px; } .rolle { font-size: 26px; } .platten { font-size: 18px; column-gap: 18px; margin-bottom: 14px; }
   .rechts { grid-column: 1 !important; grid-row: auto; margin-top: 16px; font-size: 17px; }
   .film { margin: 0 -18px 16px; padding: 0 18px 6px; } .film .motiv { height: 34vh; } .film li { font-size: 17px; }
+}
+/* Handy quer: wenig Höhe */
+@media (max-height: 480px) and (min-width: 721px), (max-height: 480px) and (orientation: landscape) {
+  .liste { font-size: 16px; gap: 0 14px; max-width: calc(100vw - 330px); padding-bottom: 12px; } .fuss { left: auto; right: 22px; bottom: 12px; font-size: 16px; }
+  main { padding-top: 14px; } h2 { font-size: 64px; margin-bottom: 10px; } h2 img, h2 img.hoch { width: auto; height: auto; max-width: 60vw; max-height: 34vh; } .rolle { font-size: 24px; margin-bottom: 10px; } .hoeren { font-size: 20px; padding: 5px 14px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { main, main.da { transition: none; } .motiv img { animation: none; } }
 
