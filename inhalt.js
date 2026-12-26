@@ -25,9 +25,9 @@ const DINGE = [
   { id: 'photos', name: 'Photos', rolle: 'Live shows.', satz: 'Latest album: RATS, Obhausen, 28 June 2024.', bild: 'foto1', lage: [.6, .35], hell: .5,
     fotos: [['foto1', 'RATS, Obhausen', '28 June 2024'], ['foto2', 'Blendwerk, Halle', '21 May 2024'], ['foto3', 'Blendwerk, Halle', '30 March 2024'], ['foto4', 'RATS, Obhausen', '24 March 2024'], ['foto5', 'Club Puschkin, Dresden', '31 March 2023'], ['foto6', 'Marie Antoinette, Berlin', '30 March 2023']],
     links: [['All photos on arixbumaye.de', 'https://arixbumaye.de/']] },
-  { id: 'klickguesser', name: 'Klickguesser', rolle: 'Browser game.', satz: 'Five YouTube videos, guess the views. In German.', bild: 'klickguesser', hoch: 'klickguesser-hoch', lage: [.5, .1], hell: .85, start: ['Play', 'https://klickguesser.arixbumaye.com/'], links: [] },
+  { id: 'klickguesser', name: 'Klickguesser', rolle: 'Browser game.', satz: 'Five YouTube videos, guess the views. In English and German.', bild: 'klickguesser', hoch: 'klickguesser-hoch', lage: [.5, .1], hell: .85, start: ['Play', 'https://klickguesser.arixbumaye.com/'], links: [] },
   { id: 'tunebox', name: 'Tunebox', rolle: 'Music video station.', satz: 'Send a YouTube link and everybody watches along.', bild: 'tunebox', hoch: 'tunebox-hoch', lage: [.5, .1], hell: .75, start: ['Tune in', 'https://tunebox.arixbumaye.com/'], links: [] },
-  { id: 'pre-snap', name: 'Pre-Snap', rolle: 'Football learning game.', satz: 'Read the defense, then throw. In German, for desktop. Work in progress.', bild: 'pre-snap', lage: [.7, .6], hell: .9, start: ['Play', 'https://pre-snap.arixbumaye.com/'], links: [] },
+  { id: 'pre-snap', name: 'Pre-Snap', rolle: 'Football learning game.', satz: 'Read the defense, then throw. In English and German, for desktop. Work in progress.', bild: 'pre-snap', lage: [.7, .6], hell: .9, start: ['Play', 'https://pre-snap.arixbumaye.com/'], links: [] },
 ];
 
 const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
