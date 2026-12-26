@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Zahlen – ariXbumaye</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:dark;--grund:#0b0b0b;--karte:#191919;--linie:#303030;--achse:#474747;--text:#efefef;--leise:#9c9c9c;--eins:#338ced;--zwei:#e76624;--spur:#17324f;--warn:#fbb315;--schlecht:#dc3c3d}
+*{box-sizing:border-box}body{margin:0;background:var(--grund);color:var(--text);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:18px}h1{font-size:22px;margin:0;font-weight:650}header h1{margin-right:auto}p.live{margin:0 0 12px}section p.live{margin:4px 0 0}h2{font-size:15px;margin:0 0 2px;font-weight:600}
+.leise{color:var(--leise);font-size:13px;margin:0}.live b{font-weight:600;color:var(--text)}.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--achse);margin-right:7px}.live.an i{background:#0aac23}
+.wahl{display:flex;background:var(--karte);border-radius:9px;padding:3px}.wahl button{all:unset;padding:9px 15px;border-radius:7px;cursor:pointer;color:var(--leise);font-size:14px}.wahl button[aria-pressed=true]{background:#333;color:var(--text)}.wahl button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--eins);outline-offset:2px}
+#tafel{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;transition:opacity .15s}#tafel.laedt{opacity:.55}
+section{background:var(--karte);border-radius:12px;padding:16px;grid-column:span 6;min-width:0}section.voll{grid-column:1/-1}section.drittel{grid-column:span 4}section.zahl{grid-column:span 2;padding:14px 14px 12px}
+.zahl .wert{font-size:29px;font-weight:600;line-height:1.15;margin:4px 0 2px;white-space:nowrap}.zahl h2{font-size:13px;font-weight:500;color:var(--leise);margin:0}
+.saeulen{position:relative;height:170px;margin:22px 0 24px 30px;display:flex;align-items:stretch;border-bottom:1px solid var(--achse)}.saeulen .strich{position:absolute;left:0;right:0;border-top:1px solid var(--linie)}.saeulen .strich span{position:absolute;right:100%;top:-9px;padding-right:7px;color:var(--leise);font-size:12px;font-variant-numeric:tabular-nums}
+.saeule{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;cursor:default}.saeule>i{width:min(24px,72%);background:var(--eins);flex:none}.saeule>i:first-of-type{border-radius:4px 4px 0 0}.saeule>i.zwei{background:var(--zwei)}.saeule:hover>i,.saeule:focus-visible>i{filter:brightness(1.18)}.saeule>span{position:absolute;top:100%;margin-top:5px;font-size:12px;color:var(--leise);white-space:nowrap}
+.legende{display:flex;gap:16px;font-size:13px;color:var(--leise);margin-top:6px}.legende i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--eins);margin-right:6px}.legende i.zwei{background:var(--zwei)}
+.balken{display:grid;grid-template-columns:minmax(80px,max-content) 1fr;gap:9px 12px;align-items:center;margin-top:12px;font-size:14px}.balken>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}.balken>div{display:flex;align-items:center;gap:8px;min-width:0}.balken i{height:16px;min-width:2px;background:var(--eins);border-radius:0 4px 4px 0}.balken b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th{font-weight:500;color:var(--leise);font-size:12.5px;text-align:left;padding:4px 10px 6px 0;white-space:nowrap}td{border-top:1px solid var(--linie);padding:7px 10px 7px 0;vertical-align:top}th.r,td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.fest{white-space:nowrap}th:last-child,td:last-child{padding-right:0}.rolle{overflow-x:auto}
+.gross2{display:flex;gap:26px;flex-wrap:wrap;margin-top:12px}.gross2 b{display:block;font-size:26px;font-weight:600}
+.spur{height:8px;border-radius:4px;background:var(--spur);margin:5px 0 13px;overflow:hidden}.spur i{display:block;height:100%;background:var(--eins);border-radius:4px}.spur.knapp i{background:var(--warn)}.spur.leer i{background:var(--schlecht)}.kopf{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:4px 0}code{background:#262626;border-radius:5px;padding:2px 6px;font-size:13px;overflow-wrap:anywhere}
+#hinweis{position:fixed;z-index:9;pointer-events:none;background:#2a2a2a;border:1px solid #444;border-radius:8px;padding:7px 10px;font-size:13px;max-width:240px;box-shadow:0 6px 20px #0008}#hinweis b{display:block;font-size:14px}
+form{max-width:340px;margin:16vh auto 0;display:grid;gap:12px}input,form button{font:inherit;padding:12px 14px;border-radius:9px;border:1px solid var(--achse);background:var(--karte);color:var(--text);font-size:16px}form button{background:var(--eins);border:0;color:#fff;font-weight:600;cursor:pointer}
+@media(max-width:900px){section.zahl{grid-column:span 4}section.drittel{grid-column:span 6}}
+@media(max-width:640px){section,section.drittel{grid-column:1/-1}section.zahl{grid-column:span 6}.wahl{width:100%}.wahl button{flex:1;text-align:center}}
+section.halb{grid-column:span 6}section.halb .saeulen{height:130px}.reihe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;margin:14px 0 4px}.reihe b{display:block;font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap}.reihe span{font-size:13px;color:var(--leise)}
+.oben{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oben h2{font-size:18px}.mehr{all:unset;cursor:pointer;color:var(--text);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--achse);padding:6px 0;white-space:nowrap}.mehr:hover{text-decoration-color:var(--text)}.mehr:focus-visible{outline:2px solid var(--eins);outline-offset:3px;border-radius:3px}
+.tipp{border-top:1px solid var(--linie);padding-top:12px;margin:14px 0 0;font-size:14px}.tipp b{font-weight:600}tr.gruppe td{color:var(--leise);font-size:12.5px;padding-top:14px;border-top:0}
+@media(max-width:900px){section.halb{grid-column:1/-1}}@media(max-width:640px){.reihe{grid-template-columns:repeat(2,1fr)}header h1{width:100%}.wahl button{padding:9px 6px}}
+</style>
+</head>
+<body><main id="main"></main><div id="hinweis" role="status" hidden></div><script type="module" src="stats.js"></script></body>
+</html>
