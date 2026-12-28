@@ -32,7 +32,7 @@ form{max-width:340px;margin:16vh auto 0;display:grid;gap:12px}input,form button{
 section.halb{grid-column:span 6}section.halb .saeulen{height:130px}.reihe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;margin:14px 0 4px}.reihe b{display:block;font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap}.reihe span{font-size:13px;color:var(--leise)}
 .oben{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oben h2{font-size:18px}.mehr{all:unset;cursor:pointer;color:var(--text);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--achse);padding:6px 0;white-space:nowrap}.mehr:hover{text-decoration-color:var(--text)}.mehr:focus-visible{outline:2px solid var(--eins);outline-offset:3px;border-radius:3px}
 .tipp{border-top:1px solid var(--linie);padding-top:12px;margin:14px 0 0;font-size:14px}.tipp b{font-weight:600}tr.gruppe td{color:var(--leise);font-size:12.5px;padding-top:14px;border-top:0}
-@media(max-width:900px){section.halb{grid-column:1/-1}}@media(max-width:640px){.reihe{grid-template-columns:repeat(2,1fr)}header h1{width:100%}.wahl button{padding:9px 6px}}
+@media(max-width:900px){section.halb{grid-column:1/-1}}@media(max-width:640px){.reihe{grid-template-columns:repeat(2,1fr)}header h1{width:100%}.wahl button{padding:9px 6px}.wahl[aria-label=Projekt]{flex-wrap:wrap}.wahl[aria-label=Projekt] button{flex:1 0 auto;padding:9px 12px;white-space:nowrap}}
 </style>
 </head>
 <body><main id="main"></main><div id="hinweis" role="status" hidden></div><script type="module" src="stats.js"></script></body>
