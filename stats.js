@@ -68,7 +68,7 @@ function klickguesser(d) {
 }
 
 // --- Pre-Snap
-const JAHRE = [['camp', 'Training Camp'], ['freshman', 'Freshman'], ['sophomore', 'Sophomore'], ['junior', 'Junior']], undListe = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`;
+const JAHRE = [['camp', 'Training Camp'], ['freshman', 'Freshman'], ['sophomore', 'Sophomore'], ['junior', 'Junior'], ['senior', 'Senior']], undListe = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`;
 function presnap(d) {
   const j = d.jetzt, A = d.aufhoeren, halt = x => x.nr ? `${x.nr}. ${x.titel}` : x.titel, jahr = id => JAHRE.find(([i]) => i === id)?.[1] || id;
   const jahre = JAHRE.map(([id, name]) => ({ name, l: d.lektionen.filter(x => x.jahr === id) })), da = jahre.filter(x => x.l.some(y => y.begonnen)), fern = jahre.filter(x => !da.includes(x)).map(x => x.name);
