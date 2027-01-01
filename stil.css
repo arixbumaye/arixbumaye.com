@@ -19,7 +19,13 @@ body.da .liste { mix-blend-mode: normal; }
 .fuss { position: fixed; right: 26px; bottom: 12px; z-index: 3; display: flex; gap: 0 18px; mix-blend-mode: difference; color: #fff; }
 body.da .fuss { mix-blend-mode: normal; }
 .fuss a { text-decoration: none; }
-.fuss a:hover, .fuss .kaffee { text-decoration: underline; text-underline-offset: .2em; }
+.fuss a:hover { text-decoration: underline; text-underline-offset: .2em; }
+/* Kaffee-Link als Tasse, die Fläche zum Antippen ist größer als die Zeichnung */
+.fuss { align-items: center; }
+.fuss .kaffee { padding: 9px; margin: -9px -7px; }
+.fuss .kaffee svg { display: block; width: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fuss .kaffee:hover svg { stroke-width: 2.6; }
+@media (max-width: 720px) { .fuss .kaffee { padding: 3px 9px 13px; margin: -3px -7px -13px; } .fuss .kaffee svg { width: 25px; } }
 .weg { position: fixed; right: 26px; top: 20px; z-index: 4; font-size: 24px; color: #fff; text-decoration: underline; text-underline-offset: .2em; }
 .weg:hover { text-decoration-thickness: 3px; }
 

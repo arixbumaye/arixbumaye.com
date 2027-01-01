@@ -72,4 +72,6 @@ function inhalt(d) {
   if (d.platten) k.append(el('p', { class: 'hinweis' }, `${d.videos ? 'Spotify and YouTube load' : 'Spotify loads'} only when you click, see `, el('a', { href: 'privacy.html' }, 'Privacy')));
   return k;
 }
-if (KAFFEE) $$('.kaffee').forEach(k => { k.href = KAFFEE; k.hidden = false; });
+/* In der Fußzeile steht der Kaffee-Link als Tasse, dieselbe Zeichnung wie in allen Projekten */
+const TASSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 10H16.6V15C16.6 18.7 14.4 21 10.9 21H9.1C5.6 21 3.4 18.7 3.4 15Z"/><path d="M16.7 11.6H17.9C19.9 11.6 21.1 12.7 21.1 14.3C21.1 16.1 19.6 17.3 16.6 17.3"/><path d="M7.2 6.9C6.2 5.7 6.5 5 7.2 4.3C7.9 3.6 8.1 2.9 7.2 1.8M12.3 6.9C11.3 5.7 11.6 5 12.3 4.3C13 3.6 13.2 2.9 12.3 1.8"/></svg>';
+if (KAFFEE) $$('.kaffee').forEach(k => { if (k.closest('.fuss')) { k.title = k.textContent; k.setAttribute('aria-label', k.textContent); k.innerHTML = TASSE; } k.href = KAFFEE; k.hidden = false; });

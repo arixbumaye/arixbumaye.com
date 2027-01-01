@@ -19,3 +19,9 @@ mark { background: #000; color: #fff; padding: 0 .3em; }
 .kaffee-gross a { display: inline-block; font-size: 24px; border: 1.5px solid; padding: 8px 18px 11px; text-decoration: none; }
 .kaffee-gross a:hover { background: #000; color: #fff; }
 @media (max-width: 720px) { html { font-size: 17px; } body { padding: 70px 18px 24px; } h1 { font-size: clamp(44px, 16.5vw, 110px); margin-bottom: 28px; } .weg { right: 18px; top: 14px; } .fuss { font-size: 17px; } }
+/* Kaffee-Link als Tasse, die Fläche zum Antippen ist größer als die Zeichnung */
+.fuss { align-items: center; }
+.fuss .kaffee { padding: 9px; margin: -9px -7px; }
+.fuss .kaffee svg { display: block; width: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fuss .kaffee:hover svg { stroke-width: 2.6; }
+@media (max-width: 720px) { .fuss .kaffee { padding: 3px 9px 13px; margin: -3px -7px -13px; } .fuss .kaffee svg { width: 25px; } }
