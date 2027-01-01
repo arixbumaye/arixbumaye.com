@@ -42,6 +42,11 @@ h2 img.hoch { width: auto; height: min(46vh, 440px); }
 .platten button:hover b, .platten button[aria-pressed=true] b { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 2px; }
 .hoeren { font-size: 24px; border: 1.5px solid; padding: 8px 18px 11px; justify-self: start; background: #000; text-decoration: none; }
 .hoeren:hover { background: #fff; color: #000; }
+/* Der wichtigste Knopf eines Eintrags: Play, Tune in, Contact */
+.haupt { max-width: 100%; overflow-wrap: anywhere; background: #fff; color: #000; border-color: #fff; }
+.haupt b { font-weight: 700; }
+.haupt:hover { background: #000; color: #fff; }
+.kontakt { margin-top: 14px; }
 .links { font-size: 22px; margin-top: 14px; }
 .links a { margin-right: 18px; }
 .hinweis { font-size: 17px; margin-top: 8px; opacity: .75; }
